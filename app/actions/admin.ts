@@ -31,6 +31,7 @@ export async function getAllUsersAdmin() {
         username: true,
         createdAt: true,
         lastActiveAt: true,
+        lastLoginAt: true,
         _count: { select: { gists: true } },
       },
     });

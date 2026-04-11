@@ -52,7 +52,10 @@ export async function signin({ username, pin }: CredentialsType) {
     // Update lastActiveAt on every login
     await prisma.user.update({
       where: { id: user.id },
-      data: { lastActiveAt: new Date() },
+      data: {
+        lastLoginAt: new Date(),
+        lastActiveAt: new Date()
+      },
     });
 
     return { success: true, message: "Welcome back!", userId: user.id, username: user.username };

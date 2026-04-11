@@ -3,18 +3,19 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL") 
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
   id           String   @id @default(uuid())
   username     String   @unique
-  pin          String   // hashed 4-digit PIN
-  gists        Gist[]   @relation(name: "UserGists")
+  pin          String
   createdAt    DateTime @default(now())
   lastActiveAt DateTime @default(now())
+  lastLoginAt  DateTime @default(now())
+  gists        Gist[]   @relation("UserGists")
 }
 
 model Gist {
@@ -23,10 +24,10 @@ model Gist {
   code       String
   language   String
   userId     String
-  user       User       @relation(name: "UserGists", fields: [userId], references: [id])
   visibility Visibility @default(PUBLIC)
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
+  user       User       @relation("UserGists", fields: [userId], references: [id])
 }
 
 enum Visibility {
